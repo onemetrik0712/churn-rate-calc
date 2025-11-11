@@ -1,0 +1,267 @@
+<!--
+  Churn Rate Calculator - WordPress Embed Version
+  Self-contained single file with inline CSS and JavaScript
+
+  USAGE:
+  1. Copy this entire file
+  2. In WordPress, add a "Custom HTML" block
+  3. Paste the code
+  4. Publish/Update your page
+
+  No external dependencies required!
+-->
+
+<div id="churn-rate-calculator-embed">
+    <style>
+        /* Scoped styles for WordPress embed */
+        #churn-rate-calculator-embed{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Helvetica','Arial',sans-serif;line-height:1.5}
+        #churn-rate-calculator-embed *{box-sizing:border-box}
+        #churn-rate-calculator-embed .churn-calc-container{max-width:680px;width:100%;margin:0 auto;padding:16px;background-color:#ffffff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+        #churn-rate-calculator-embed .churn-calc-header{text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e9ecef}
+        #churn-rate-calculator-embed .churn-calc-title{margin:0 0 8px 0;font-size:20px;font-weight:600;color:#1a1a1a}
+        #churn-rate-calculator-embed .churn-calc-subtitle{margin:0;font-size:14px;color:#6c757d;font-weight:400}
+        #churn-rate-calculator-embed .churn-calc-form{margin-bottom:24px}
+        #churn-rate-calculator-embed .churn-calc-input-group{margin-bottom:24px}
+        #churn-rate-calculator-embed .churn-calc-label{display:block;margin-bottom:8px;font-size:16px;font-weight:500;color:#1a1a1a}
+        #churn-rate-calculator-embed .churn-calc-required{color:#dc3545;margin-left:2px}
+        #churn-rate-calculator-embed .churn-calc-input{width:100%;min-height:48px;padding:12px 16px;font-size:16px;font-family:inherit;color:#1a1a1a;background-color:#f8f9fa;border:2px solid #e9ecef;border-radius:8px;transition:all 0.2s ease;appearance:none}
+        #churn-rate-calculator-embed .churn-calc-input::placeholder{color:#adb5bd}
+        #churn-rate-calculator-embed .churn-calc-input:hover{border-color:#4a90e2}
+        #churn-rate-calculator-embed .churn-calc-input:focus{outline:none;border-color:#4a90e2;background-color:#ffffff;box-shadow:0 0 0 3px rgba(74,144,226,0.1)}
+        #churn-rate-calculator-embed .churn-calc-input::-webkit-outer-spin-button,#churn-rate-calculator-embed .churn-calc-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+        #churn-rate-calculator-embed .churn-calc-input[type=number]{-moz-appearance:textfield}
+        #churn-rate-calculator-embed .churn-calc-help-text{display:block;margin-top:8px;font-size:14px;color:#6c757d;line-height:1.4}
+        #churn-rate-calculator-embed .churn-calc-error{display:none;padding:12px 16px;margin-bottom:16px;background-color:#fff5f5;border-left:4px solid #dc3545;border-radius:8px;color:#dc3545;font-size:14px;font-weight:500}
+        #churn-rate-calculator-embed .churn-calc-error.visible{display:block}
+        #churn-rate-calculator-embed .churn-calc-result{text-align:center;padding:24px;margin-bottom:24px;background-color:#f8f9fa;border-radius:12px;transition:all 0.2s ease}
+        #churn-rate-calculator-embed .churn-calc-result-label{font-size:14px;color:#6c757d;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:8px}
+        #churn-rate-calculator-embed .churn-calc-result-value{font-size:32px;font-weight:700;color:#1a1a1a;margin-bottom:8px;transition:color 0.2s ease}
+        #churn-rate-calculator-embed .churn-calc-result-value.negative{color:#4a90e2}
+        #churn-rate-calculator-embed .churn-calc-result-value.low{color:#28a745}
+        #churn-rate-calculator-embed .churn-calc-result-value.moderate{color:#fd7e14}
+        #churn-rate-calculator-embed .churn-calc-result-value.high{color:#dc3545}
+        #churn-rate-calculator-embed .churn-calc-result-details{font-size:14px;color:#6c757d;line-height:1.6}
+        #churn-rate-calculator-embed .churn-calc-info{padding:16px;background-color:#f0f7ff;border-radius:12px;border:1px solid #d0e7ff}
+        #churn-rate-calculator-embed .churn-calc-info-title{margin:0 0 12px 0;font-size:16px;font-weight:600;color:#1a1a1a}
+        #churn-rate-calculator-embed .churn-calc-info-content p{margin:8px 0;font-size:14px;color:#6c757d;line-height:1.6}
+        #churn-rate-calculator-embed .churn-calc-legend{margin-top:16px}
+        #churn-rate-calculator-embed .churn-calc-legend ul{margin:8px 0;padding-left:24px;list-style:none}
+        #churn-rate-calculator-embed .churn-calc-legend li{margin:8px 0;font-size:14px;display:flex;align-items:center}
+        #churn-rate-calculator-embed .legend-color{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:8px;flex-shrink:0}
+        #churn-rate-calculator-embed .legend-color.negative{background-color:#4a90e2}
+        #churn-rate-calculator-embed .legend-color.low{background-color:#28a745}
+        #churn-rate-calculator-embed .legend-color.moderate{background-color:#fd7e14}
+        #churn-rate-calculator-embed .legend-color.high{background-color:#dc3545}
+        @media (min-width:768px){#churn-rate-calculator-embed .churn-calc-container{max-width:600px;padding:24px}#churn-rate-calculator-embed .churn-calc-title{font-size:1.75rem}#churn-rate-calculator-embed .churn-calc-result-value{font-size:2.5rem}}
+        @media (min-width:1024px){#churn-rate-calculator-embed .churn-calc-container{max-width:680px;padding:32px}#churn-rate-calculator-embed .churn-calc-title{font-size:2rem}#churn-rate-calculator-embed .churn-calc-result-value{font-size:3rem}}
+        @media (prefers-reduced-motion:reduce){#churn-rate-calculator-embed *{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+    </style>
+
+    <div class="churn-calc-container" role="main">
+        <!-- Header Section -->
+        <header class="churn-calc-header">
+            <h2 id="calculator-title-embed" class="churn-calc-title">Churn Rate Calculator</h2>
+            <p class="churn-calc-subtitle">Calculate customer retention metrics</p>
+        </header>
+
+        <!-- Input Form -->
+        <form class="churn-calc-form" aria-labelledby="calculator-title-embed" novalidate>
+            <!-- Customers at Start Input -->
+            <div class="churn-calc-input-group">
+                <label for="customers-start-embed" class="churn-calc-label">
+                    Customers at Start
+                    <span class="churn-calc-required" aria-label="required">*</span>
+                </label>
+                <input
+                    type="number"
+                    id="customers-start-embed"
+                    class="churn-calc-input"
+                    aria-describedby="start-help-embed"
+                    aria-required="true"
+                    min="0"
+                    step="1"
+                    placeholder="e.g., 1000"
+                    autocomplete="off">
+                <span id="start-help-embed" class="churn-calc-help-text">
+                    Total customers at beginning of period
+                </span>
+            </div>
+
+            <!-- New Customers Acquired Input -->
+            <div class="churn-calc-input-group">
+                <label for="customers-new-embed" class="churn-calc-label">
+                    New Customers Acquired
+                    <span class="churn-calc-required" aria-label="required">*</span>
+                </label>
+                <input
+                    type="number"
+                    id="customers-new-embed"
+                    class="churn-calc-input"
+                    aria-describedby="new-help-embed"
+                    aria-required="true"
+                    min="0"
+                    step="1"
+                    placeholder="e.g., 150"
+                    autocomplete="off">
+                <span id="new-help-embed" class="churn-calc-help-text">
+                    Number of new customers gained during period
+                </span>
+            </div>
+
+            <!-- Customers at End Input -->
+            <div class="churn-calc-input-group">
+                <label for="customers-end-embed" class="churn-calc-label">
+                    Customers at End
+                    <span class="churn-calc-required" aria-label="required">*</span>
+                </label>
+                <input
+                    type="number"
+                    id="customers-end-embed"
+                    class="churn-calc-input"
+                    aria-describedby="end-help-embed"
+                    aria-required="true"
+                    min="0"
+                    step="1"
+                    placeholder="e.g., 980"
+                    autocomplete="off">
+                <span id="end-help-embed" class="churn-calc-help-text">
+                    Total customers at end of period
+                </span>
+            </div>
+
+            <!-- Error Message Container -->
+            <div class="churn-calc-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+        </form>
+
+        <!-- Result Display -->
+        <div class="churn-calc-result" aria-live="polite" aria-atomic="true">
+            <div class="churn-calc-result-label">Churn Rate</div>
+            <div class="churn-calc-result-value" id="result-value-embed" aria-label="Churn rate result">—</div>
+            <div class="churn-calc-result-details" id="result-details-embed"></div>
+        </div>
+
+        <!-- Information Section -->
+        <div class="churn-calc-info">
+            <h3 class="churn-calc-info-title">About Churn Rate</h3>
+            <div class="churn-calc-info-content">
+                <p><strong>Formula:</strong> (Customers Lost ÷ Customers at Start) × 100</p>
+                <p><strong>Customers Lost:</strong> (Start + New Customers) − End Customers</p>
+                <div class="churn-calc-legend">
+                    <p><strong>Result Indicators:</strong></p>
+                    <ul>
+                        <li><span class="legend-color negative"></span> Negative (Blue) = Growth exceeding new customers</li>
+                        <li><span class="legend-color low"></span> Low (Green) = Under 5% churn</li>
+                        <li><span class="legend-color moderate"></span> Moderate (Orange) = 5-10% churn</li>
+                        <li><span class="legend-color high"></span> High (Red) = Over 10% churn</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            'use strict';
+            var CONFIG={INPUTS:{START:'customers-start-embed',NEW:'customers-new-embed',END:'customers-end-embed'},ELEMENTS:{ERROR:'.churn-calc-error',RESULT_VALUE:'#result-value-embed',RESULT_DETAILS:'#result-details-embed'},THRESHOLDS:{LOW:5,MODERATE:10},CLASSES:{ERROR_VISIBLE:'visible',NEGATIVE:'negative',LOW:'low',MODERATE:'moderate',HIGH:'high'}};
+            var elements={};
+            function initElements(){
+                elements={
+                    startInput:document.getElementById(CONFIG.INPUTS.START),
+                    newInput:document.getElementById(CONFIG.INPUTS.NEW),
+                    endInput:document.getElementById(CONFIG.INPUTS.END),
+                    errorContainer:document.querySelector('#churn-rate-calculator-embed '+CONFIG.ELEMENTS.ERROR),
+                    resultValue:document.querySelector('#churn-rate-calculator-embed '+CONFIG.ELEMENTS.RESULT_VALUE),
+                    resultDetails:document.querySelector('#churn-rate-calculator-embed '+CONFIG.ELEMENTS.RESULT_DETAILS)
+                };
+                var missingElements=Object.entries(elements).filter(function(e){return!e[1]}).map(function(e){return e[0]});
+                if(missingElements.length>0){console.error('Missing required elements:',missingElements);return false}
+                return true
+            }
+            function validateInputs(){
+                var startValue=elements.startInput.value.trim();
+                var newValue=elements.newInput.value.trim();
+                var endValue=elements.endInput.value.trim();
+                if(!startValue||!newValue||!endValue){return{valid:false,error:'Please fill in all fields'}}
+                var start=parseFloat(startValue);
+                var newCustomers=parseFloat(newValue);
+                var end=parseFloat(endValue);
+                if(isNaN(start)||isNaN(newCustomers)||isNaN(end)){return{valid:false,error:'Please enter valid numbers'}}
+                if(start<0||newCustomers<0||end<0){return{valid:false,error:'Values cannot be negative'}}
+                if(!Number.isInteger(start)||!Number.isInteger(newCustomers)||!Number.isInteger(end)){return{valid:false,error:'Please enter whole numbers only (no decimals)'}}
+                if(start===0){return{valid:false,error:'Customers at start must be greater than 0'}}
+                return{valid:true,start:start,newCustomers:newCustomers,end:end}
+            }
+            function calculateChurnRate(start,newCustomers,end){
+                var customersLost=(start+newCustomers)-end;
+                var churnRate=(customersLost/start)*100;
+                var threshold=getThreshold(churnRate);
+                return{churnRate:churnRate,customersLost:customersLost,threshold:threshold,start:start,newCustomers:newCustomers,end:end}
+            }
+            function getThreshold(rate){
+                if(rate<0){return CONFIG.CLASSES.NEGATIVE}
+                else if(rate<CONFIG.THRESHOLDS.LOW){return CONFIG.CLASSES.LOW}
+                else if(rate<CONFIG.THRESHOLDS.MODERATE){return CONFIG.CLASSES.MODERATE}
+                else{return CONFIG.CLASSES.HIGH}
+            }
+            function getThresholdDescription(threshold){
+                var descriptions={};
+                descriptions[CONFIG.CLASSES.NEGATIVE]='Excellent! Negative churn indicates growth';
+                descriptions[CONFIG.CLASSES.LOW]='Good! Churn rate is below 5%';
+                descriptions[CONFIG.CLASSES.MODERATE]='Moderate churn rate (5-10%)';
+                descriptions[CONFIG.CLASSES.HIGH]='High churn rate - action recommended';
+                return descriptions[threshold]||''
+            }
+            function formatNumber(num){return Math.abs(num).toLocaleString('en-US')}
+            function updateResult(result){
+                var churnRate=result.churnRate;
+                var customersLost=result.customersLost;
+                var threshold=result.threshold;
+                var formattedRate=churnRate.toFixed(2)+'%';
+                elements.resultValue.textContent=formattedRate;
+                elements.resultValue.classList.remove(CONFIG.CLASSES.NEGATIVE,CONFIG.CLASSES.LOW,CONFIG.CLASSES.MODERATE,CONFIG.CLASSES.HIGH);
+                elements.resultValue.classList.add(threshold);
+                var lostOrGained=customersLost>=0?'lost':'gained';
+                var customerWord=Math.abs(customersLost)===1?'customer':'customers';
+                var thresholdDesc=getThresholdDescription(threshold);
+                elements.resultDetails.innerHTML='<strong>'+formatNumber(customersLost)+' '+customerWord+' '+lostOrGained+'</strong> during period<br><span style="font-size:0.9em;margin-top:4px;display:inline-block;">'+thresholdDesc+'</span>';
+                elements.resultValue.setAttribute('aria-label','Churn rate is '+formattedRate+'. '+formatNumber(customersLost)+' '+customerWord+' '+lostOrGained+'. '+thresholdDesc)
+            }
+            function clearResult(){
+                elements.resultValue.textContent='—';
+                elements.resultDetails.innerHTML='';
+                elements.resultValue.classList.remove(CONFIG.CLASSES.NEGATIVE,CONFIG.CLASSES.LOW,CONFIG.CLASSES.MODERATE,CONFIG.CLASSES.HIGH);
+                elements.resultValue.removeAttribute('aria-label')
+            }
+            function showError(message){
+                elements.errorContainer.textContent=message;
+                elements.errorContainer.classList.add(CONFIG.CLASSES.ERROR_VISIBLE);
+                clearResult()
+            }
+            function clearError(){
+                elements.errorContainer.textContent='';
+                elements.errorContainer.classList.remove(CONFIG.CLASSES.ERROR_VISIBLE)
+            }
+            function handleInputChange(){
+                clearError();
+                var validation=validateInputs();
+                if(!validation.valid){showError(validation.error);return}
+                var result=calculateChurnRate(validation.start,validation.newCustomers,validation.end);
+                updateResult(result)
+            }
+            function initEventListeners(){
+                var inputs=[elements.startInput,elements.newInput,elements.endInput];
+                inputs.forEach(function(input){
+                    input.addEventListener('input',handleInputChange);
+                    input.addEventListener('blur',handleInputChange);
+                    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();input.blur()}})
+                })
+            }
+            function init(){
+                if(!initElements()){console.error('Failed to initialize Churn Rate Calculator: Missing required DOM elements');return}
+                initEventListeners();
+                console.log('Churn Rate Calculator initialized successfully')
+            }
+            if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
+        })();
+    </script>
+</div>

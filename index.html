@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate customer churn rate with real-time validation and color-coded results">
+    <title>Churn Rate Calculator | Customer Retention Metrics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo page wrapper -->
+    <div class="demo-wrapper">
+        <div class="demo-header">
+            <h1>Churn Rate Calculator Demo</h1>
+            <p>A simple, embeddable calculator for measuring customer retention</p>
+        </div>
+
+        <!-- Main Calculator Widget -->
+        <div class="churn-calc-container" role="main">
+            <!-- Header Section -->
+            <header class="churn-calc-header">
+                <h2 id="calculator-title" class="churn-calc-title">Churn Rate Calculator</h2>
+                <p class="churn-calc-subtitle">Calculate customer retention metrics</p>
+            </header>
+
+            <!-- Input Form -->
+            <form class="churn-calc-form" aria-labelledby="calculator-title" novalidate>
+                <!-- Customers at Start Input -->
+                <div class="churn-calc-input-group">
+                    <label for="customers-start" class="churn-calc-label">
+                        Customers at Start
+                        <span class="churn-calc-required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="customers-start"
+                        class="churn-calc-input"
+                        aria-describedby="start-help"
+                        aria-required="true"
+                        min="0"
+                        step="1"
+                        placeholder="e.g., 1000"
+                        autocomplete="off">
+                    <span id="start-help" class="churn-calc-help-text">
+                        Total customers at beginning of period
+                    </span>
+                </div>
+
+                <!-- New Customers Acquired Input -->
+                <div class="churn-calc-input-group">
+                    <label for="customers-new" class="churn-calc-label">
+                        New Customers Acquired
+                        <span class="churn-calc-required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="customers-new"
+                        class="churn-calc-input"
+                        aria-describedby="new-help"
+                        aria-required="true"
+                        min="0"
+                        step="1"
+                        placeholder="e.g., 150"
+                        autocomplete="off">
+                    <span id="new-help" class="churn-calc-help-text">
+                        Number of new customers gained during period
+                    </span>
+                </div>
+
+                <!-- Customers at End Input -->
+                <div class="churn-calc-input-group">
+                    <label for="customers-end" class="churn-calc-label">
+                        Customers at End
+                        <span class="churn-calc-required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="customers-end"
+                        class="churn-calc-input"
+                        aria-describedby="end-help"
+                        aria-required="true"
+                        min="0"
+                        step="1"
+                        placeholder="e.g., 980"
+                        autocomplete="off">
+                    <span id="end-help" class="churn-calc-help-text">
+                        Total customers at end of period
+                    </span>
+                </div>
+
+                <!-- Error Message Container -->
+                <div class="churn-calc-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+            </form>
+
+            <!-- Result Display -->
+            <div class="churn-calc-result" aria-live="polite" aria-atomic="true">
+                <div class="churn-calc-result-label">Churn Rate</div>
+                <div class="churn-calc-result-value" id="result-value" aria-label="Churn rate result">—</div>
+                <div class="churn-calc-result-details" id="result-details"></div>
+            </div>
+
+            <!-- Information Section -->
+            <div class="churn-calc-info">
+                <h3 class="churn-calc-info-title">About Churn Rate</h3>
+                <div class="churn-calc-info-content">
+                    <p><strong>Formula:</strong> (Customers Lost ÷ Customers at Start) × 100</p>
+                    <p><strong>Customers Lost:</strong> (Start + New Customers) − End Customers</p>
+                    <div class="churn-calc-legend">
+                        <p><strong>Result Indicators:</strong></p>
+                        <ul>
+                            <li><span class="legend-color negative"></span> Negative (Blue) = Growth exceeding new customers</li>
+                            <li><span class="legend-color low"></span> Low (Green) = Under 5% churn</li>
+                            <li><span class="legend-color moderate"></span> Moderate (Orange) = 5-10% churn</li>
+                            <li><span class="legend-color high"></span> High (Red) = Over 10% churn</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Footer -->
+        <footer class="demo-footer">
+            <p>Embed this calculator on any website using the provided HTML/CSS/JavaScript files</p>
+            <p>Zero dependencies • Fully accessible • WordPress ready</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
